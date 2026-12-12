@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="auth-checking">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إدارة وإنشاء منتج | activeX ERP</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141e33">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('activex_session_v1');
+        var user = raw ? JSON.parse(raw) : null;
+        if (!user || user.role === 'customer') {
+          window.location.replace('./index.html');
+          return;
+        }
+        if (user.role !== 'admin' && user.role !== 'warehouse') {
+          window.location.replace('./admin.html');
+          return;
+        }
+      } catch (e) {
+        window.location.replace('./index.html');
+        return;
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/base.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل مباشرة إلى محرر المنتج</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="./admin.html" class="brand" aria-label="العودة إلى لوحة إدارة activeX">
+        <span class="brand__mark" aria-hidden="true">aX</span>
+        <span class="brand__text">
+          <span>activeX ERP</span>
+          <span class="brand__sub">محرر المنتجات والمتغيرات</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل السريع">
+        <ul class="nav-list">
+          <li><a href="./admin.html">لوحة الإدارة</a></li>
+          <li><a href="./index.html#catalog">واجهة المتجر</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span id="network-badge" class="badge badge--success net-status" aria-live="polite">جاري فحص الاتصال...</span>
+        <button type="button" id="install-pwa-btn" class="btn btn--topbar-install" hidden>تثبيت التطبيق</button>
+        <span id="editor-staff-badge" class="badge badge--cream">جاري التحقق...</span>
+        <a href="./admin.html#inventory" class="btn btn--dark-glass btn--sm">← العودة للمستودع</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="./admin.html">لوحة الإدارة</a>
+          <span aria-hidden="true">/</span>
+          <a href="./admin.html#inventory">المستودع والأصناف</a>
+          <span aria-hidden="true">/</span>
+          <strong id="editor-breadcrumb-title" aria-current="page">إضافة منتج جديد</strong>
+        </nav>
+
+        <div id="editor-root" class="editor-layout" aria-live="polite">
+          <div class="card">
+            <p class="text-sm text-muted">جاري تحميل محرر المنتجات...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container flex-between">
+      <p>&copy; <span id="year">2026</span> شركة activeX ERP — وحدة إدارة المنتجات والمستودع.</p>
+      <p class="text-xs">تُحفظ الصور والبيانات محلياً مع مزامنة تلقائية عند عودة الاتصال.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/product-editor.js"></script>
+</body>
+</html>

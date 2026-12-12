@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>الطلبات والفواتير | activeX</title>
+  <meta name="description" content="إتمام الشراء وإدارة ومتابعة الطلبات والفواتير والدفع عبر شام كاش في بوابة activeX.">
+  <meta name="theme-color" content="#141e33">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/base.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل مباشرة إلى الطلبات والفواتير</a>
+
+  <div class="top-announcement" role="region" aria-label="مزايا التوريد وحالة الاتصال">
+    <div class="container top-announcement__inner">
+      <div class="top-announcement__promo">
+        <span>إتمام الشراء وإدارة الفواتير والطلبات المباشرة</span>
+        <span class="top-announcement__sep" aria-hidden="true">•</span>
+        <span>دفع نقدي، آجل، أو عبر شام كاش</span>
+      </div>
+      <div class="top-announcement__status">
+        <span id="network-badge" class="badge badge--success net-status" aria-live="polite">جاري فحص الاتصال...</span>
+        <button type="button" id="install-pwa-btn" class="btn btn--topbar-install" hidden>تثبيت التطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="الصفحة الرئيسية لشركة activeX">
+        <span class="brand__mark" aria-hidden="true">aX</span>
+        <span class="brand__text">
+          <span>activeX</span>
+          <span class="brand__sub">بوابة التوريد B2B</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="./index.html#catalog">المنتجات</a></li>
+          <li id="nav-orders-item"><a href="./orders.html" id="nav-orders-link" aria-current="page">الطلبات والفواتير</a></li>
+          <li id="nav-profile-item" hidden><a href="./customer-profile.html" id="nav-profile-link">بياناتي / الزبائن</a></li>
+          <li id="nav-admin-item" hidden><a href="./admin.html" id="admin-nav-link">لوحة الإدارة</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="auth-btn" class="btn btn--dark-glass btn--sm">تسجيل الدخول</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container field" style="gap: var(--space-lg);">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="./index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <strong aria-current="page">الطلبات والفواتير</strong>
+        </nav>
+
+        <!-- Staff Offline Read-Only Banner -->
+        <div id="orders-staff-offline-banner" class="staff-offline-banner" hidden>
+          <span>لا يوجد اتصال بالخادم حالياً — يمكنك استعراض الفواتير فقط؛ تم إيقاف التعديل وتغيير الحالات حتى عودة الاتصال.</span>
+        </div>
+
+        <!-- Live Stock Conflict Alert -->
+        <div id="global-stock-conflict-host" aria-live="assertive" hidden></div>
+
+        <!-- Login Required Gate (Shown when guest or after logout so NO checkout/invoice data remains visible) -->
+        <section id="orders-login-gate" class="card field" style="max-inline-size: 36rem; margin-inline: auto;" hidden>
+          <h1 class="text-xl">تسجيل الدخول مطلوب لإتمام الطلب وعرض الفواتير</h1>
+          <p id="orders-login-gate-desc" class="text-sm text-muted">
+            يرجى تسجيل الدخول بحسابك كزبون أو موظف لإتمام طلب الشراء واستعراض الفواتير.
+          </p>
+          <div class="flex-gap">
+            <button type="button" id="orders-gate-login-btn" class="btn btn--primary">تسجيل الدخول</button>
+            <a href="./index.html#catalog" class="btn btn--secondary">العودة لتصفح المنتجات</a>
+          </div>
+        </section>
+
+        <!-- Authorized Page Content -->
+        <div id="orders-page-content" class="field" style="gap: var(--space-lg);" hidden>
+          <!-- Active Cart Checkout & Smart Customer Assignment Panel -->
+          <section id="assign-cart" aria-labelledby="assign-cart-title"></section>
+
+          <!-- Orders & Invoices History -->
+          <section id="orders-history-section" class="card field" aria-labelledby="orders-history-title">
+            <div class="flex-between">
+              <div>
+                <h1 id="orders-history-title" class="section-heading text-xl">سجل الطلبات والفواتير</h1>
+                <p id="orders-history-subtitle" class="text-sm text-muted mt-xs">
+                  متابعة الفواتير وبيانات الدفع وتعديلها أو طباعتها.
+                </p>
+              </div>
+              <div id="orders-balance-pill" class="badge badge--cream" hidden>
+                الرصيد الآجل: <strong id="orders-balance-val">0</strong>
+              </div>
+            </div>
+
+            <div id="orders-kpi-row" class="kpi-grid mt-xs"></div>
+
+            <div class="flex-between mt-sm">
+              <input type="search" id="orders-filter-search" class="input" style="max-inline-size: 22rem" placeholder="ابحث برقم الفاتورة، الحوالة، اسم الزبون، أو الصنف...">
+              <div id="orders-status-filters" class="filter-bar" role="group" aria-label="تصفية حسب الحالة"></div>
+            </div>
+
+            <div id="orders-list-root" class="mt-sm" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable Invoice View Modal -->
+  <dialog id="invoice-modal" class="modal modal--wide" aria-labelledby="invoice-modal-title">
+    <div class="modal__header no-print">
+      <h2 id="invoice-modal-title" class="text-lg">معاينة الفاتورة</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق">&times;</button>
+    </div>
+    <div id="invoice-modal-body" class="modal__body"></div>
+  </dialog>
+
+  <!-- Direct Invoice Edit / Payment Correction Modal (Customer + Staff) -->
+  <dialog id="order-edit-modal" class="modal modal--wide" aria-labelledby="order-edit-modal-title">
+    <div class="modal__header">
+      <h2 id="order-edit-modal-title" class="text-lg">تعديل الفاتورة</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق">&times;</button>
+    </div>
+    <div id="order-edit-modal-body" class="modal__body"></div>
+  </dialog>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-modal" class="modal" aria-labelledby="auth-modal-title">
+    <div class="modal__header">
+      <h2 id="auth-modal-title">تسجيل الدخول إلى activeX</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق النافذة">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="login-form" class="field">
+        <div class="field">
+          <label for="login-username">اسم المستخدم</label>
+          <input type="text" id="login-username" class="input" required autocomplete="username" placeholder="مثال: sales أو wholesale">
+        </div>
+        <div class="field mt-sm">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" class="input" required autocomplete="current-password" placeholder="1234">
+        </div>
+        <button type="submit" class="btn btn--primary mt-md">دخول</button>
+      </form>
+
+      <div class="card">
+        <p class="text-xs font-bold">حسابات تجريبية سريعة (كلمة المرور للجميع: 1234):</p>
+        <div id="quick-demo-logins" class="flex-gap mt-sm"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container flex-between">
+      <p>&copy; <span id="year">2026</span> شركة activeX لمستحضرات التجميل والعناية. جميع الحقوق محفوظة.</p>
+      <p class="text-xs">بوابة توريد متجاوبة (PWA) تعمل دائماً مع مزامنة تلقائية عند عودة الاتصال.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/orders.js"></script>
+</body>
+</html>

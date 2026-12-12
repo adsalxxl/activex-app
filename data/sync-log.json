@@ -1,0 +1,211 @@
+[
+  {
+    "id": "sync-mxjztvmb-rpjt",
+    "action": "create_order",
+    "entityType": "order",
+    "entityId": "ord-mxjztvma-32xq",
+    "payload": {
+      "id": "ord-mxjztvma-32xq",
+      "orderNumber": "AX-2026-3099",
+      "customerId": "guest",
+      "customerName": "زبون مباشر (غير مسجل)",
+      "items": [
+        {
+          "productId": "p-lip-01",
+          "variantId": "v-lip-03",
+          "sku": "AX-LIP-03",
+          "name": "أحمر شفاه فيلفيت مات ثابت 16 ساعة",
+          "variantLabel": "03 أحمر كلاسيكي",
+          "qty": 2,
+          "unitPrice": 6,
+          "costPrice": 2.2
+        },
+        {
+          "productId": "p-lip-01",
+          "variantId": "v-lip-04",
+          "sku": "AX-LIP-04",
+          "name": "أحمر شفاه فيلفيت مات ثابت 16 ساعة",
+          "variantLabel": "04 توتي عميق",
+          "qty": 3,
+          "unitPrice": 6,
+          "costPrice": 2.2
+        },
+        {
+          "productId": "p-lip-01",
+          "variantId": "v-lip-06",
+          "sku": "AX-LIP-06",
+          "name": "أحمر شفاه فيلفيت مات ثابت 16 ساعة",
+          "variantLabel": "06 موف هادئ",
+          "qty": 2,
+          "unitPrice": 6,
+          "costPrice": 2.2
+        }
+      ],
+      "subtotal": 42,
+      "discount": 0,
+      "total": 42,
+      "status": "pending",
+      "paymentType": "cash",
+      "shamCashAccount": "",
+      "shamCashTransferRef": "",
+      "shamCashConfirmedAt": "",
+      "notes": "",
+      "createdByUserId": "",
+      "createdByRole": "guest",
+      "createdBy": "متجر إلكتروني",
+      "createdAt": "2026-12-12",
+      "synced": false
+    },
+    "createdAt": "2026-12-12T05:47:45.107Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T05:47:45.118Z"
+  },
+  {
+    "id": "sync-mxk04s3m-gkei",
+    "action": "update_customer_profile",
+    "entityType": "customer",
+    "entityId": "c-1",
+    "payload": {
+      "id": "c-1",
+      "name": "صيدلية الشفاء",
+      "phone": "0933112233",
+      "tier": "wholesale",
+      "balance": 185,
+      "shopName": "صيدلية الشفاء المركزية",
+      "shamCashAccount": "SHAM-933112233",
+      "address": "جرمانا — حوش القدم",
+      "location": {
+        "lat": 33.4825,
+        "lng": 36.359,
+        "accuracy": 1,
+        "updatedAt": "2026-12-12"
+      }
+    },
+    "createdAt": "2026-12-12T05:56:13.762Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T05:56:13.771Z"
+  },
+  {
+    "id": "sync-mxk04xll-2cir",
+    "action": "update_customer_profile",
+    "entityType": "customer",
+    "entityId": "c-1",
+    "payload": {
+      "id": "c-1",
+      "name": "صيدلية الشفاء",
+      "phone": "0933112233",
+      "tier": "wholesale",
+      "balance": 185,
+      "shopName": "صيدلية الشفاء المركزية",
+      "shamCashAccount": "SHAM-933112233",
+      "address": "جرمانا — حوش القدم",
+      "location": {
+        "lat": 33.4825,
+        "lng": 36.359,
+        "accuracy": 1,
+        "updatedAt": "2026-12-12"
+      }
+    },
+    "createdAt": "2026-12-12T05:56:20.889Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T05:56:20.897Z"
+  },
+  {
+    "id": "sync-mxk0w66v-i2qi",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjztvma-32xq",
+    "payload": {
+      "orderId": "ord-mxjztvma-32xq",
+      "orderNumber": "AX-2026-3099",
+      "status": "cancelled"
+    },
+    "createdAt": "2026-12-12T06:17:31.735Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:31.748Z"
+  },
+  {
+    "id": "sync-mxk0w9ek-aq4i",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjxkmez-brh5",
+    "payload": {
+      "orderId": "ord-mxjxkmez-brh5",
+      "orderNumber": "AX-2026-9375",
+      "status": "cancelled"
+    },
+    "createdAt": "2026-12-12T06:17:35.900Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:35.912Z"
+  },
+  {
+    "id": "sync-mxk0wbcu-ckxo",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjxkmez-brh5",
+    "payload": {
+      "orderId": "ord-mxjxkmez-brh5",
+      "orderNumber": "AX-2026-9375",
+      "status": "awaiting_payment_confirmation"
+    },
+    "createdAt": "2026-12-12T06:17:38.430Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:38.441Z"
+  },
+  {
+    "id": "sync-mxk0weib-cloz",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjxkmez-brh5",
+    "payload": {
+      "orderId": "ord-mxjxkmez-brh5",
+      "orderNumber": "AX-2026-9375",
+      "status": "preparing"
+    },
+    "createdAt": "2026-12-12T06:17:42.515Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:42.526Z"
+  },
+  {
+    "id": "sync-mxk0whf3-iseb",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjztvma-32xq",
+    "payload": {
+      "orderId": "ord-mxjztvma-32xq",
+      "orderNumber": "AX-2026-3099",
+      "status": "awaiting_payment_confirmation"
+    },
+    "createdAt": "2026-12-12T06:17:46.287Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:46.301Z"
+  },
+  {
+    "id": "sync-mxk0wiua-kk0u",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-mxjxkmez-brh5",
+    "payload": {
+      "orderId": "ord-mxjxkmez-brh5",
+      "orderNumber": "AX-2026-9375",
+      "status": "pending"
+    },
+    "createdAt": "2026-12-12T06:17:48.130Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:48.140Z"
+  },
+  {
+    "id": "sync-mxk0wmno-iw76",
+    "action": "update_order_status",
+    "entityType": "order",
+    "entityId": "ord-1001",
+    "payload": {
+      "orderId": "ord-1001",
+      "orderNumber": "AX-2026-1001",
+      "status": "pending"
+    },
+    "createdAt": "2026-12-12T06:17:53.076Z",
+    "attempts": 0,
+    "receivedAt": "2026-12-12T06:17:53.086Z"
+  }
+]

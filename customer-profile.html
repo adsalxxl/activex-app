@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>بيانات الزبون والموقع الجغرافي | activeX</title>
+  <meta name="description" content="إدارة بيانات الزبون والمحل التجاري وحساب شام كاش والموقع الجغرافي GPS وكلمة المرور.">
+  <meta name="theme-color" content="#141e33">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <!-- Interactive Map (Leaflet) with automatic graceful fallback when offline -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل مباشرة إلى بيانات الزبون</a>
+
+  <div class="top-announcement" role="region" aria-label="مزايا التوريد وحالة الاتصال">
+    <div class="container top-announcement__inner">
+      <div class="top-announcement__promo">
+        <span>إدارة بيانات الزبون والمحل التجاري</span>
+        <span class="top-announcement__sep" aria-hidden="true">•</span>
+        <span>تحديد موقع التوصيل وتعبئة العنوان تلقائياً عبر GPS</span>
+        <span class="top-announcement__sep" aria-hidden="true">•</span>
+        <span>ربط حساب شام كاش الافتراضي للدفع السريع</span>
+      </div>
+      <div class="top-announcement__status">
+        <span id="network-badge" class="badge badge--success net-status" aria-live="polite">جاري فحص الاتصال...</span>
+        <button type="button" id="install-pwa-btn" class="btn btn--topbar-install" hidden>تثبيت التطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="الصفحة الرئيسية لشركة activeX">
+        <span class="brand__mark" aria-hidden="true">aX</span>
+        <span class="brand__text">
+          <span>activeX</span>
+          <span class="brand__sub">بوابة التوريد B2B</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="./index.html#catalog">المنتجات</a></li>
+          <li id="nav-orders-item"><a href="./orders.html" id="nav-orders-link">الطلبات والفواتير</a></li>
+          <li id="nav-profile-item"><a href="./customer-profile.html" id="nav-profile-link" aria-current="page">بياناتي / الزبائن</a></li>
+          <li id="nav-admin-item" hidden><a href="./admin.html" id="admin-nav-link">لوحة الإدارة</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="auth-btn" class="btn btn--dark-glass btn--sm">تسجيل الدخول</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container field" style="gap: var(--space-md);">
+        <nav class="breadcrumb" aria-label="مسار التنقل">
+          <a href="./index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <strong id="profile-breadcrumb-label" aria-current="page">بيانات الزبون والموقع</strong>
+        </nav>
+
+        <div id="profile-root" aria-live="polite">
+          <div class="card">
+            <p class="text-sm text-muted">جاري تحميل بيانات الحساب...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-modal" class="modal" aria-labelledby="auth-modal-title">
+    <div class="modal__header">
+      <h2 id="auth-modal-title">تسجيل الدخول إلى activeX</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق النافذة">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="login-form" class="field">
+        <div class="field">
+          <label for="login-username">اسم المستخدم</label>
+          <input type="text" id="login-username" class="input" required autocomplete="username" placeholder="مثال: wholesale أو sales">
+        </div>
+        <div class="field mt-sm">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" class="input" required autocomplete="current-password" placeholder="1234">
+        </div>
+        <button type="submit" class="btn btn--primary mt-md">دخول</button>
+      </form>
+
+      <div class="card">
+        <p class="text-xs font-bold">حسابات تجريبية سريعة (كلمة المرور للجميع: 1234):</p>
+        <div id="quick-demo-logins" class="flex-gap mt-sm"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container flex-between">
+      <p>&copy; <span id="year">2026</span> شركة activeX لمستحضرات التجميل والعناية. جميع الحقوق محفوظة.</p>
+      <p class="text-xs">تُحفظ بيانات الموقع الجغرافي وحساب شام كاش لتسريع التوصيل وتأكيد الحوالات.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/customer-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="auth-checking">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>لوحة الإدارة | activeX ERP</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141e33">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('activex_session_v1');
+        var user = raw ? JSON.parse(raw) : null;
+        var allowed = ['admin', 'warehouse', 'sales', 'accountant'];
+        if (!user || allowed.indexOf(user.role) === -1) {
+          window.location.replace('./index.html');
+          return;
+        }
+      } catch (e) {
+        window.location.replace('./index.html');
+        return;
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/base.css">
+</head>
+<body>
+  <a href="#admin-main-content" class="skip-link">انتقل إلى مساحة العمل</a>
+
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="قائمة وحدات الإدارة">
+      <div class="flex-between">
+        <a href="./index.html" class="brand">
+          <span class="brand__mark" aria-hidden="true">aX</span>
+          <span>activeX ERP</span>
+        </a>
+        <button type="button" id="close-sidebar-btn" class="btn btn--ghost btn--sm mobile-only" aria-label="إغلاق القائمة">&times;</button>
+      </div>
+
+      <div class="card">
+        <p id="staff-name" class="font-bold text-sm">جاري التحقق...</p>
+        <p id="staff-role" class="text-xs text-muted"></p>
+      </div>
+
+      <nav class="side-nav" aria-label="الوحدات الإدارية">
+        <button type="button" class="side-nav__btn" data-view="dashboard" aria-current="page">
+          <span>نظرة عامة</span>
+        </button>
+        <button type="button" class="side-nav__btn" data-view="inventory">
+          <span>المستودع والأصناف الفرعية</span>
+          <span id="nav-lowstock-badge" class="badge badge--warning" hidden>0</span>
+        </button>
+        <button type="button" class="side-nav__btn" data-view="sales">
+          <span>المبيعات والطلبات</span>
+          <span id="nav-pending-badge" class="badge" hidden>0</span>
+        </button>
+        <button type="button" class="side-nav__btn" data-view="finance">
+          <span>الإدارة المالية والذمم</span>
+        </button>
+        <a href="./customer-profile.html" id="nav-admin-customers-link" class="side-nav__btn" hidden>
+          <span>ملفات الزبائن والمواقع GPS</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div style="margin-block-start: auto;" class="field">
+        <a href="./index.html" class="btn btn--secondary">العودة لواجهة المتجر</a>
+        <button type="button" id="admin-logout-btn" class="btn btn--ghost">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="flex-gap">
+          <button type="button" id="open-sidebar-btn" class="btn btn--secondary btn--sm mobile-only" aria-label="فتح قائمة التنقل" aria-controls="admin-sidebar" aria-expanded="false">القائمة</button>
+          <h1 id="admin-page-title" class="text-lg">نظرة عامة</h1>
+        </div>
+        <div class="flex-gap">
+          <span id="network-badge" class="badge badge--success net-status" aria-live="polite">جاري فحص الاتصال...</span>
+          <button type="button" id="install-pwa-btn" class="btn btn--secondary btn--sm" hidden>تثبيت التطبيق</button>
+          <button type="button" id="backup-export-btn" class="btn btn--secondary btn--sm">نسخ احتياطي JSON</button>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="admin-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="admin-modal" class="modal" aria-labelledby="admin-modal-title">
+    <div class="modal__header">
+      <h2 id="admin-modal-title" class="text-lg">إجراء</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق">&times;</button>
+    </div>
+    <div id="admin-modal-body" class="modal__body"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/admin.js"></script>
+</body>
+</html>

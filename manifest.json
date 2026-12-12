@@ -1,0 +1,53 @@
+{
+  "name": "activeX | بوابة التوريد ومستحضرات التجميل",
+  "short_name": "activeX",
+  "description": "بوابة توريد وطلب مستحضرات التجميل والعناية بالبشرة والشعر مع دعم العمل دون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141e33",
+  "theme_color": "#141e33",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تصفح المنتجات",
+      "short_name": "المنتجات",
+      "url": "./index.html#catalog",
+      "icons": [
+        {
+          "src": "./assets/icons/order-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الطلبات والفواتير",
+      "short_name": "طلباتي",
+      "url": "./orders.html",
+      "icons": [
+        {
+          "src": "./assets/icons/order-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

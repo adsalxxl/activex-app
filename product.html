@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تفاصيل المنتج | activeX</title>
+  <meta name="description" content="عرض تفصيلي لمستحضرات activeX مع صور المنتج والأصناف الفرعية والأسعار وتوفر المستودع.">
+  <meta name="theme-color" content="#141e33">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/base.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل مباشرة إلى تفاصيل المنتج</a>
+
+  <div class="top-announcement" role="region" aria-label="مزايا التوريد وحالة الاتصال">
+    <div class="container top-announcement__inner">
+      <div class="top-announcement__promo">
+        <span>أسعار جملة ومفرق حصرية للصيدليات والمحال التجارية</span>
+        <span class="top-announcement__sep" aria-hidden="true">•</span>
+        <span>توصيل سريع للطلبات الكبيرة</span>
+        <span class="top-announcement__sep" aria-hidden="true">•</span>
+        <span>دفع نقدي، آجل، أو عبر شام كاش</span>
+      </div>
+      <div class="top-announcement__status">
+        <span id="network-badge" class="badge badge--success net-status" aria-live="polite">جاري فحص الاتصال...</span>
+        <button type="button" id="install-pwa-btn" class="btn btn--topbar-install" hidden>تثبيت التطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="الصفحة الرئيسية لشركة activeX">
+        <span class="brand__mark" aria-hidden="true">aX</span>
+        <span class="brand__text">
+          <span>activeX</span>
+          <span class="brand__sub">بوابة التوريد B2B</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="./index.html#catalog">المنتجات</a></li>
+          <li id="nav-orders-item"><a href="./orders.html" id="nav-orders-link">الطلبات والفواتير</a></li>
+          <li id="nav-profile-item" hidden><a href="./customer-profile.html" id="nav-profile-link">بياناتي / الزبائن</a></li>
+          <li id="nav-admin-item" hidden><a href="./admin.html" id="admin-nav-link">لوحة الإدارة</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="auth-btn" class="btn btn--dark-glass btn--sm">تسجيل الدخول</button>
+        <button type="button" id="cart-toggle" class="btn btn--dark-glass btn--sm" aria-label="فتح سلة الطلبات" aria-controls="cart-drawer" aria-expanded="false">
+          <span>سلة الطلب</span>
+          <span class="cart-count-pill" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="global-stock-conflict-host" class="container mt-md" aria-live="assertive" hidden></div>
+
+    <section class="section">
+      <div class="container">
+        <nav id="product-breadcrumb" class="breadcrumb" aria-label="مسار التنقل">
+          <a href="./index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html#catalog">المنتجات</a>
+        </nav>
+
+        <div id="product-detail-root" aria-live="polite">
+          <div class="card">
+            <p class="text-muted text-sm">جاري تحميل بيانات المنتج...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="related-section" class="section" aria-labelledby="related-title" hidden>
+      <div class="container">
+        <div class="section-toolbar">
+          <div>
+            <h2 id="related-title" class="section-heading text-lg">منتجات مشابهة من نفس التصنيف</h2>
+            <p class="text-xs text-muted mt-xs">انقر على أي بطاقة لعرض تفاصيل المنتج أو استخدم زر "إضافة الطلب".</p>
+          </div>
+          <a href="./index.html#catalog" class="btn btn--secondary btn--sm">كل المنتجات</a>
+        </div>
+        <div id="related-products-grid" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Variant Modal -->
+  <dialog id="variant-modal" class="modal modal--wide" aria-labelledby="variant-modal-title">
+    <div class="modal__header">
+      <div>
+        <h2 id="variant-modal-title" class="text-lg">اختيار الصنف</h2>
+        <p id="variant-modal-subtitle" class="text-xs text-muted"></p>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق نافذة الاختيار">&times;</button>
+    </div>
+    <div id="variant-modal-body" class="modal__body"></div>
+  </dialog>
+
+  <!-- Clean Side Cart Drawer (Items + Total + Proceed to Checkout ONLY) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer__header flex-between">
+      <h2 id="cart-drawer-title">سلة المشتريات</h2>
+      <button type="button" id="cart-close" class="btn btn--ghost btn--sm" aria-label="إغلاق السلة">إغلاق &times;</button>
+    </div>
+    <div id="cart-items" class="drawer__body"></div>
+    <div class="drawer__footer">
+      <div id="cart-stock-warning" class="payment-retry-box" hidden></div>
+      <div id="cart-login-hint" class="card--subtle text-xs text-muted" hidden>
+        لإتمام عملية الشراء وتحديد وسيلة الدفع، يرجى تسجيل الدخول أولاً.
+      </div>
+      <div class="flex-between">
+        <span class="text-sm text-muted">الإجمالي:</span>
+        <strong id="cart-total" class="text-lg">0</strong>
+      </div>
+      <button type="button" id="checkout-btn" class="btn btn--primary">إتمام الشراء</button>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <dialog id="auth-modal" class="modal" aria-labelledby="auth-modal-title">
+    <div class="modal__header">
+      <h2 id="auth-modal-title">تسجيل الدخول إلى activeX</h2>
+      <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="إغلاق النافذة">&times;</button>
+    </div>
+    <div class="modal__body">
+      <form id="login-form" class="field">
+        <div class="field">
+          <label for="login-username">اسم المستخدم</label>
+          <input type="text" id="login-username" class="input" required autocomplete="username" placeholder="مثال: admin أو wholesale">
+        </div>
+        <div class="field mt-sm">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" class="input" required autocomplete="current-password" placeholder="1234">
+        </div>
+        <button type="submit" class="btn btn--primary mt-md">دخول</button>
+      </form>
+
+      <div class="card">
+        <p class="text-xs font-bold">حسابات تجريبية سريعة (كلمة المرور للجميع: 1234):</p>
+        <div id="quick-demo-logins" class="flex-gap mt-sm"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container flex-between">
+      <p>&copy; <span id="year">2026</span> شركة activeX لمستحضرات التجميل والعناية. جميع الحقوق محفوظة.</p>
+      <p class="text-xs">بوابة توريد متجاوبة (PWA) تعمل دائماً مع مزامنة تلقائية عند عودة الاتصال.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/product.js"></script>
+</body>
+</html>
